@@ -1,0 +1,112 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  extensions: [jpg, jpeg, png, webp, gif]
+
+content:
+  - name: posts
+    label: 釣果・お知らせ（記事を書く ※カテゴリ「釣果」は釣果ページ、それ以外はお知らせページに載ります）
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: タイトル, type: string, required: true }
+      - { name: date, label: 日付, type: date, required: true }
+      - name: category
+        label: カテゴリ
+        type: select
+        options: { values: [釣果, お知らせ, 入荷情報, 出船情報] }
+        default: 釣果
+      - { name: image, label: メイン写真（一覧に表示）, type: image }
+      - { name: images, label: 追加の写真（何枚でも）, type: image, list: true }
+      - { name: body, label: 本文, type: rich-text }
+
+  - name: plans
+    label: 釣りプラン・料金
+    type: file
+    path: _data/plans.yml
+    list: true
+    fields:
+      - { name: name, label: 釣り方, type: string, required: true }
+      - { name: am_share, label: 午前便・予約乗合（1人）, type: string }
+      - { name: am_charter, label: 午前便・仕立（1隻）, type: string }
+      - { name: am_charter_cap, label: 午前便・仕立の人数, type: string }
+      - { name: pm_share, label: 午後便・予約乗合（1人）, type: string }
+      - { name: pm_charter, label: 午後便・仕立（1隻）, type: string }
+      - { name: pm_charter_cap, label: 午後便・仕立の人数, type: string }
+
+  - name: products
+    label: 鮮魚・商品
+    type: file
+    path: _data/products.yml
+    list: true
+    fields:
+      - { name: name, label: 商品名, type: string, required: true }
+      - { name: description, label: 説明, type: text }
+      - { name: price, label: 価格, type: string }
+      - { name: unit, label: 内容量, type: string }
+      - name: status
+        label: 販売状況
+        type: select
+        options: { values: [販売中, 予約受付中, 売り切れ] }
+      - { name: image, label: 写真, type: image }
+      - name: fish
+        label: 入っているお魚と食べ方（任意）
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 魚の名前, type: string }
+          - { name: season, label: 旬, type: string }
+          - { name: how, label: おすすめの食べ方, type: string }
+          - { name: text, label: 説明, type: text }
+
+  - name: faq
+    label: よくある質問
+    type: file
+    path: _data/faq.yml
+    list: true
+    fields:
+      - { name: q, label: 質問, type: string }
+      - { name: a, label: 回答, type: text }
+
+  - name: recruit
+    label: 採用情報
+    type: file
+    path: _data/recruit.yml
+    fields:
+      - { name: open, label: 募集中, type: boolean }
+      - { name: message, label: メッセージ, type: text }
+      - name: jobs
+        label: 募集（ポスターごと）
+        type: object
+        list: true
+        fields:
+          - { name: title, label: タイトル, type: string }
+          - { name: image, label: ポスター画像, type: image }
+          - { name: image_alt, label: 画像の説明（読み上げ用）, type: string }
+          - { name: tags, label: ひとことタグ, type: string, list: true }
+          - name: details
+            label: 募集内容
+            type: object
+            list: true
+            fields:
+              - { name: label, label: 項目, type: string }
+              - { name: value, label: 内容, type: text }
+
+  - name: links
+    label: 地域団体・宿・お食事処のご紹介
+    type: file
+    path: _data/links.yml
+    list: true
+    fields:
+      - { name: category, label: 分類, type: string }
+      - name: places
+        label: 掲載先
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 名前, type: string }
+          - { name: url, label: ホームページURL, type: string }
