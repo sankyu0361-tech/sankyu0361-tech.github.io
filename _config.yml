@@ -9,7 +9,7 @@ locale: ja_JP
 timezone: Asia/Tokyo
 
 # 公開URL
-url: url: "https://sankyu03.com"
+url: "https://sankyu03.com"
 baseurl: ""
 
 # 事業者・連絡先
