@@ -1,0 +1,64 @@
+---
+layout: default
+title: 採用情報
+description: 第三一休丸の採用情報。船長・中乗り・漁師・鮮魚販売、網の張替え作業（在宅ワーク可）を募集しています。
+permalink: /recruit/
+---
+<section class="page-head">
+  <div class="container">
+    <p class="section-en">RECRUIT</p>
+    <h1>採用情報</h1>
+    <p>城ヶ島の海で、一緒に働きませんか。</p>
+  </div>
+</section>
+
+
+{% assign r = site.data.recruit %}
+<section class="section">
+  <div class="container narrow">
+    {% if r.open %}
+    <p class="recruit-status is-open">ただいま募集中</p>
+    {% else %}
+    <p class="recruit-status">現在、募集は行っていません</p>
+    {% endif %}
+    <div class="prose"><p>{{ r.message }}</p></div>
+  </div>
+</section>
+
+{% for job in r.jobs %}
+<section class="section{% cycle ' section-soft', '' %} recruit-job">
+  <div class="container">
+    <div class="job">
+      <a class="job-poster" href="{{ job.image | relative_url }}" target="_blank" rel="noopener">
+        <img src="{{ job.image | relative_url }}" alt="{{ job.image_alt }}" loading="lazy">
+        <span class="job-zoom">タップで拡大</span>
+      </a>
+      <div class="job-body">
+        <h2>{{ job.title }}</h2>
+        <ul class="job-tags">{% for t in job.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        <dl class="info-list">
+          {% for item in job.details %}<div><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>{% endfor %}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="section section-soft">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="section-en">FLOW</p>
+      <h2>採用までの流れ</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="flow-num">1</span><div><h3>お問い合わせ</h3><p>お電話またはLINEでご連絡ください。</p></div></li>
+      <li><span class="flow-num">2</span><div><h3>面接（仕事内容のご説明）</h3><p>仕事内容のご説明を兼ねて面接を行います。</p></div></li>
+      <li><span class="flow-num">3</span><div><h3>仕事開始</h3><p>来られる日程をご相談して、お仕事スタートです。</p></div></li>
+    </ol>
+    <div class="center recruit-contact">
+      <a class="btn btn-accent" href="tel:{{ site.tel | remove: '-' }}">電話で問い合わせる {{ site.tel }}</a>
+      <a class="btn btn-outline" href="{{ site.line_url }}" target="_blank" rel="noopener noreferrer">LINEで問い合わせる</a>
+    </div>
+  </div>
+</section>

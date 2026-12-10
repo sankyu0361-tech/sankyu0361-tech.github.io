@@ -1,0 +1,86 @@
+---
+layout: default
+title: 朝獲れ鮮魚の販売
+description: 第三一休丸の船長がその日に獲った朝獲れ鮮魚・伊勢海老の直売。おまかせセット・高級魚セット・伊勢海老セット。
+permalink: /shop/
+---
+<section class="page-head">
+  <div class="container">
+    <p class="section-en">FRESH FISH</p>
+    <h1>朝獲れ鮮魚の販売</h1>
+    <p>その日の水揚げにより内容が変わります。在庫を確認のうえ、船長からご連絡します。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="product-grid">
+      {% for item in site.data.products %}{% include product-card.html %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="order">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="section-en">ORDER</p>
+      <h2>ご注文フォーム</h2>
+      <p class="section-lead">お支払い方法はお問い合わせください。ご注文の確認時にご案内します。</p>
+    </div>
+    <form class="form js-form" action="{{ site.forms.order }}" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="【{{ site.title }}】鮮魚のご注文">
+      <div class="hp" aria-hidden="true"><label>空欄のまま<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset class="field">
+        <legend>ご注文商品と数量 <span class="req">必須</span></legend>
+        
+        {% for item in site.data.products %}{% unless item.status == "売り切れ" %}
+        <div class="qty-row">
+          <label for="q-{{ forloop.index }}">{{ item.name }}<small>{{ item.price }} / {{ item.unit }}</small></label>
+          <input id="q-{{ forloop.index }}" type="number" name="{{ item.name }}" min="0" max="20" value="0" inputmode="numeric">
+        </div>
+        {% endunless %}{% endfor %}
+        
+      </fieldset>
+      <div class="field">
+        <label for="o-way">お受け取り方法 <span class="req">必須</span></label>
+        <select id="o-way" name="受取方法" required>
+          <option value="">選択してください</option>
+          <option>港で受け取り（{{ site.port }}）</option>
+          <option>発送を希望（送料はご注文確認時にご案内）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="o-date">希望日 <span class="req">必須</span></label>
+        <input id="o-date" type="date" name="希望日" required class="js-min-today">
+      </div>
+      <div class="field">
+        <label for="o-name">お名前 <span class="req">必須</span></label>
+        <input id="o-name" type="text" name="お名前" maxlength="50" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="o-addr">お届け先住所（発送の場合）</label>
+        <textarea id="o-addr" name="住所" rows="2" maxlength="200" autocomplete="street-address" placeholder="〒000-0000 ○○県○○市…"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="o-tel">電話番号 <span class="req">必須</span></label>
+          <input id="o-tel" type="tel" name="電話番号" maxlength="20" pattern="[0-9\-]{10,13}" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="o-mail">メールアドレス <span class="req">必須</span></label>
+          <input id="o-mail" type="email" name="email" maxlength="100" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-note">備考（下処理のご希望など）</label>
+        <textarea id="o-note" name="備考" rows="3" maxlength="1000" placeholder="3枚おろし希望 など"></textarea>
+      </div>
+      <div class="field check">
+        <label><input type="checkbox" name="同意" value="同意する" required> <a href="{{ '/tokushoho/' | relative_url }}" target="_blank" rel="noopener">特定商取引法に基づく表記</a>と<a href="{{ '/privacy/' | relative_url }}" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</label>
+      </div>
+      <button class="btn btn-accent btn-block" type="submit">注文を送信する</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

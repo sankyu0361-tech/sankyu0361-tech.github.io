@@ -1,0 +1,10 @@
+# 釣り船の料金表（税込）。スマホの管理画面からも編集できます
+# 空欄（""）の便は「—」と表示され、予約フォームでも選べなくなります
+# am = 午前便 / pm = 午後便、share = 予約乗合（1人あたり）、charter = 仕立（貸切）
+- { name: "テンヤ五目", am_share: "13,000円", am_charter: "65,000円", am_charter_cap: "5名様まで", pm_share: "11,000円", pm_charter: "33,000円", pm_charter_cap: "3名様まで" }
+- { name: "ウキふかせ釣り", am_share: "14,000円", am_charter: "70,000円", am_charter_cap: "5名様まで", pm_share: "", pm_charter: "", pm_charter_cap: "" }
+- { name: "ティップラン", am_share: "12,000円", am_charter: "50,000円", am_charter_cap: "4名様まで", pm_share: "10,500円", pm_charter: "42,000円", pm_charter_cap: "4名様まで" }
+- { name: "SLJ（スーパーライトジギング）", am_share: "13,000円", am_charter: "60,000円", am_charter_cap: "5名様まで", pm_share: "12,000円", pm_charter: "33,000円", pm_charter_cap: "3名様まで" }
+- { name: "ロックフィッシング", am_share: "12,000円", am_charter: "55,000円", am_charter_cap: "5名様まで", pm_share: "11,000円", pm_charter: "50,000円", pm_charter_cap: "5名様まで" }
+- { name: "チョイ五目", am_share: "9,500円", am_charter: "45,000円", am_charter_cap: "5名様まで", pm_share: "", pm_charter: "32,000円", pm_charter_cap: "4名様まで" }
+- { name: "ブレードゲーム", am_share: "16,000円", am_charter: "70,000円", am_charter_cap: "5名様まで", pm_share: "13,000円", pm_charter: "60,000円", pm_charter_cap: "5名様まで" }

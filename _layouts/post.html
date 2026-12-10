@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="container narrow post">
+  {% if page.category == "釣果" %}<p class="breadcrumb"><a href="{{ '/blog/' | relative_url }}">釣果</a></p>{% else %}<p class="breadcrumb"><a href="{{ '/news/' | relative_url }}">お知らせ</a></p>{% endif %}
+  <header class="post-head">
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      {% if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
+    </p>
+    <h1>{{ page.title }}</h1>
+  </header>
+  {% if page.image %}
+  <figure class="post-hero"><img src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy"></figure>
+  {% endif %}
+  <div class="post-body">{{ content }}</div>
+  {% if page.images %}
+  <div class="gallery">
+    {% for img in page.images %}<img src="{{ img | relative_url }}" alt="{{ page.title }} の写真 {{ forloop.index }}" loading="lazy">{% endfor %}
+  </div>
+  {% endif %}
+  <p class="post-back"><a class="btn btn-outline" href="{% if page.category == '釣果' %}{{ '/blog/' | relative_url }}{% else %}{{ '/news/' | relative_url }}{% endif %}">一覧へ戻る</a></p>
+</article>

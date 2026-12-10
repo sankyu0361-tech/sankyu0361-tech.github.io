@@ -1,0 +1,120 @@
+---
+layout: default
+title: 釣り船のご予約
+description: 乗合船・仕立船のご予約フォーム。24時間受付、船長より確認のご連絡をいたします。
+permalink: /reserve/
+---
+<section class="page-head">
+  <div class="container">
+    <p class="section-en">RESERVATION</p>
+    <h1>釣り船のご予約</h1>
+    <p>24時間受付中。送信後、船長から確認のご連絡をして予約確定となります。</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-en">SCHEDULE</p>
+      <h2>出船予定・空き状況</h2>
+      <p class="section-lead">ご希望日の空き状況をご確認のうえ、お申し込みください。</p>
+    </div>
+    
+{% include calendar.html form_note=true %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <form class="form js-form" action="{{ site.forms.reserve }}" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="【{{ site.title }}】釣り船の予約申込">
+      <!-- スパム対策（人間には見えない欄。入力されたら送信を無視） -->
+      <div class="hp" aria-hidden="true"><label>空欄のまま<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="field">
+        <label for="r-plan">釣り方・プラン <span class="req">必須</span> <a class="label-link" href="{{ '/plans/' | relative_url }}" target="_blank" rel="noopener">料金表を見る</a></label>
+        <select id="r-plan" name="釣り方・プラン" required>
+          <option value="">選択してください</option>
+          {% for p in site.data.plans %}<option value="{{ p.name }}" data-slots="{% if p.am_share != '' %}am_share {% endif %}{% if p.am_charter != '' %}am_charter {% endif %}{% if p.pm_share != '' %}pm_share {% endif %}{% if p.pm_charter != '' %}pm_charter{% endif %}" data-prices="{{ p.am_share }}|{{ p.am_charter }}（{{ p.am_charter_cap }}）|{{ p.pm_share }}|{{ p.pm_charter }}（{{ p.pm_charter_cap }}）">{{ p.name }}</option>
+          {% endfor %}<option value="刺し網漁業体験" data-experience="1">刺し網漁業体験（8,000円・小学生未満6,000円）</option>
+        </select>
+      </div>
+      <div class="field js-slot-field">
+        <label for="r-slot">便・乗船スタイル <span class="req">必須</span></label>
+        <select id="r-slot" name="便・乗船スタイル" required>
+          <option value="">先に釣り方を選んでください</option>
+          <option value="午前便・予約乗合" data-slot="am_share">午前便・予約乗合</option>
+          <option value="午前便・仕立" data-slot="am_charter">午前便・仕立（貸切）</option>
+          <option value="午後便・予約乗合" data-slot="pm_share">午後便・予約乗合</option>
+          <option value="午後便・仕立" data-slot="pm_charter">午後便・仕立（貸切）</option>
+        </select>
+        <p class="field-help js-slot-note" hidden></p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="r-date">第1希望日 <span class="req">必須</span></label>
+          <input id="r-date" type="date" name="第1希望日" required class="js-min-today">
+        </div>
+        <div class="field">
+          <label for="r-date2">第2希望日</label>
+          <input id="r-date2" type="date" name="第2希望日" class="js-min-today">
+        </div>
+      </div>
+      <p class="field-help js-exp-note" hidden>漁業体験は<strong>1週間前まで</strong>のご予約・<strong>2名様から最大6名</strong>です。小学生未満のお子さまは保護者同伴でお願いします。</p>
+      <div class="field-row">
+        <div class="field">
+          <label for="r-adult">大人の人数 <span class="req">必須</span></label>
+          <input id="r-adult" type="number" name="大人" min="1" max="8" value="1" required>
+        </div>
+        <div class="field">
+          <label for="r-child">子どもの人数</label>
+          <input id="r-child" type="number" name="子ども" min="0" max="8" value="0">
+        </div>
+      </div>
+      <div class="field">
+        <label for="r-name">代表者のお名前 <span class="req">必須</span></label>
+        <input id="r-name" type="text" name="お名前" maxlength="50" autocomplete="name" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="r-tel">電話番号 <span class="req">必須</span></label>
+          <input id="r-tel" type="tel" name="電話番号" maxlength="20" pattern="[0-9\-]{10,13}" autocomplete="tel" placeholder="090-0000-0000" required>
+        </div>
+        <div class="field">
+          <label for="r-mail">メールアドレス <span class="req">必須</span></label>
+          <input id="r-mail" type="email" name="email" maxlength="100" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="r-note">ご要望・ご質問</label>
+        <textarea id="r-note" name="備考" rows="4" maxlength="1000" placeholder="釣りは初めて、船酔いが心配 など"></textarea>
+      </div>
+      <div class="field check">
+        <label><input type="checkbox" name="同意" value="同意する" required> <a href="{{ '/privacy/' | relative_url }}" target="_blank" rel="noopener">個人情報の取り扱い</a>と<a href="#cancel">キャンセルポリシー</a>に同意します</label>
+      </div>
+      <button class="btn btn-accent btn-block" type="submit">予約を申し込む</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="notice">
+      <h2>ご予約前にご確認ください</h2>
+      <ul>
+        <li>出船の可否は前日19時までに判断し、ご連絡します。</li>
+        <li>キャンセルについては、下の<a href="#cancel">キャンセルポリシー</a>をご確認ください。</li>
+        <li>乗船時は必ずライフジャケット（救命胴衣）を着用してください（船に備え付けがあります）。</li>
+        <li>漁業体験の詳細は<a href="{{ '/experience/' | relative_url }}">漁業体験のページ</a>をご覧ください。</li>
+        <li>お急ぎの方はお電話で：<a href="tel:{{ site.tel | remove: '-' }}">{{ site.tel }}</a></li>
+      </ul>
+    </div>
+
+    {% include cancel-policy.html %}
+
+    {% include payment.html %}
+
+    <div class="payment">
+      <h2>LINE・Instagramからもお問い合わせいただけます</h2>
+      {% include sns.html %}
+    </div>
+
+  </div>
+</section>

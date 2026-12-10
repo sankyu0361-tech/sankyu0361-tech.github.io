@@ -1,0 +1,36 @@
+{% comment %} 出船予定：Googleカレンダー（ページ内に表示）＋ fishbank（予約） {% endcomment %}
+<div class="calendar">
+  {% if site.google_calendar_id != "" %}
+  {% capture cal_base %}https://calendar.google.com/calendar/embed?src={{ site.google_calendar_id | url_encode }}&ctz=Asia%2FTokyo&hl=ja&wkst=1&showTitle=0&showPrint=0&showCalendars=0&showTz=0{% endcapture %}
+  <!-- PC・タブレット：月表示 -->
+  <iframe class="calendar-month" src="{{ cal_base }}&mode=MONTH&showTabs=1" title="出船予定カレンダー（月表示）" loading="lazy"></iframe>
+  <!-- スマホ：予定リスト表示（月表示だと文字が小さくなるため） -->
+  <iframe class="calendar-agenda" src="{{ cal_base }}&mode=AGENDA&showTabs=0" title="出船予定カレンダー（予定リスト）" loading="lazy"></iframe>
+  {% else %}
+  <div class="calendar-placeholder">
+    <p>ここにGoogleカレンダー（出船予定）が表示されます。</p>
+    <p class="small">_config.yml の google_calendar_id にカレンダーIDを入れてください（README参照）</p>
+  </div>
+  {% endif %}
+  <div class="calendar-legend">
+    <p class="legend-title">カレンダーの見かた</p>
+    <dl>
+      <div><dt>△</dt><dd><strong>予約乗合</strong>（残り◯名 空席あり）</dd></div>
+      <div><dt>✖︎</dt><dd><strong>仕立て</strong>予約済み</dd></div>
+      <div><dt>❌</dt><dd><strong>休み</strong></dd></div>
+      <div><dt class="legend-blank">記載なし</dt><dd><strong>漁業出漁中</strong>（鮮魚の直販可能）</dd></div>
+    </dl>
+  </div>
+</div>
+{% if site.fishbank_url != "" %}
+<div class="fishbank">
+  <p class="fishbank-label">予約システム「fishbank」</p>
+  <p class="fishbank-title">空き状況の確認・ご予約はfishbankで</p>
+  <ul class="fishbank-points">
+    <li>希望日を選んで、<strong>24時間いつでも予約</strong>できます</li>
+    <li>満席の日は<strong>キャンセル待ち</strong>に登録でき、空きが出るとお知らせが届きます</li>
+  </ul>
+  <a class="btn btn-accent fishbank-btn" href="{{ site.fishbank_url }}" target="_blank" rel="noopener noreferrer">空き状況カレンダーを見る</a>
+  <p class="fishbank-note">※外部サイト（fishbank）が新しい画面で開きます。{% if include.form_note %}下のフォームからもお申し込みいただけます。{% endif %}</p>
+</div>
+{% endif %}

@@ -1,0 +1,9 @@
+<a class="post-card" href="{{ post.url | relative_url }}">
+  <div class="post-card-img">
+    <img src="{{ post.image | default: '/assets/images/noimage.svg' | relative_url }}" alt="" loading="lazy">
+  </div>
+  <div class="post-card-body">
+    <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>{% if post.category %}<span class="tag">{{ post.category }}</span>{% endif %}</p>
+    <h3>{{ post.title }}</h3>
+  </div>
+</a>

@@ -1,0 +1,41 @@
+<div class="price-notes">
+  <p>料金は<strong>大人1名あたり（税込）</strong>です。仕立は1隻あたりの料金です。</p>
+  <p>幼児（満3歳〜5歳）・小学生（満6歳〜12歳）の料金は、ご予約時にお電話でご確認ください。</p>
+  
+  <p class="coupon">女性や学生さんなど、割引をご希望の方へ。<strong>公式LINEにて割引クーポン発行中！</strong>
+    <a class="btn btn-accent btn-sm" href="{{ site.line_url }}" target="_blank" rel="noopener noreferrer">LINEでクーポンを受け取る</a></p>
+  
+</div>
+
+<div class="price-table-wrap">
+  <table class="price-table">
+    <thead>
+      <tr>
+        <th rowspan="2" class="pt-method">釣り方</th>
+        <th colspan="2">午前便</th>
+        <th colspan="2">午後便</th>
+      </tr>
+      <tr>
+        <th>予約乗合<small>1人</small></th><th>仕立<small>1隻</small></th>
+        <th>予約乗合<small>1人</small></th><th>仕立<small>1隻</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in site.data.plans %}
+      <tr>
+        <th class="pt-method" scope="row">{{ p.name }}</th>
+        <td data-l="午前便・予約乗合">{% if p.am_share != "" %}<span class="pt-price">{{ p.am_share }}</span>{% else %}<span class="pt-none">—</span>{% endif %}</td>
+        <td data-l="午前便・仕立">{% if p.am_charter != "" %}<span class="pt-price">{{ p.am_charter }}</span><small>{{ p.am_charter_cap }}</small>{% else %}<span class="pt-none">—</span>{% endif %}</td>
+        <td data-l="午後便・予約乗合">{% if p.pm_share != "" %}<span class="pt-price">{{ p.pm_share }}</span>{% else %}<span class="pt-none">—</span>{% endif %}</td>
+        <td data-l="午後便・仕立">{% if p.pm_charter != "" %}<span class="pt-price">{{ p.pm_charter }}</span><small>{{ p.pm_charter_cap }}</small>{% else %}<span class="pt-none">—</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="share-note">
+  <p class="share-note-title">予約乗合について</p>
+  <p>午前便は基本的に<strong>仕立船</strong>での出船となりますが、「乗船してみたい！行きたいけれど、お仲間の人数が揃わない」という方もお気軽にお問い合わせください。</p>
+  <p class="small">※予約乗合でご予約いただいた日から釣行日の前日までは、こちらでも乗船者を募集しますが、ご希望に添えない場合もありますのでご了承ください。</p>
+</div>

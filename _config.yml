@@ -1,0 +1,63 @@
+# ==========================================================
+#  サイト基本設定（ここを書き換えるだけで全ページに反映されます）
+# ==========================================================
+title: "第三一休丸"
+title_kana: "だいさんいっきゅうまる"
+description: "三浦・城ヶ島の釣り船「第三一休丸」。予約乗合・仕立ての釣り船、刺し網漁業体験、船長が自ら獲った朝獲れ鮮魚・伊勢海老の直売を行っています。初心者・ご家族歓迎。"
+lang: ja
+locale: ja_JP
+timezone: Asia/Tokyo
+
+# 公開URL
+url: "https://sankyu0361-tech.github.io"
+baseurl: ""
+
+# 事業者・連絡先
+company: "サンキュウ"                 # 販売事業者名（特定商取引法の表記）
+captain: "代表　星野拓也"
+author: "星野拓也"
+port: "城ヶ島（神奈川県三浦市）"
+address: "〒238-0237 神奈川県三浦市三崎町城ヶ島658-142（フィッシュ・スタンド、三崎恵水産加工場前）"
+tel: "090-1425-1308"
+hours: "電話受付 10:00〜20:00（出船中は折り返します）"
+registration: "神奈川県知事 第2447号"   # 遊漁船業の登録
+line_url: "https://lin.ee/xpYy5kM"
+instagram_url: "https://www.instagram.com/sankyu0361/"             # 釣り船のInstagram
+instagram_fishing_url: "https://www.instagram.com/takumaru_3_kun/" # 漁のInstagram
+map_embed: "https://maps.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E4%B8%89%E6%B5%A6%E5%B8%82%E4%B8%89%E5%B4%8E%E7%94%BA%E5%9F%8E%E3%83%B6%E5%B3%B6658-142&z=16&output=embed"
+
+# 出船予定
+google_calendar_id: "sankyu0361@gmail.com"   # Googleカレンダー（一般公開が必要）
+fishbank_url: "https://fishbank.jp/boat/sankyu?monthly=true"   # 予約システム fishbank
+
+# 予約・注文フォームの送信先（Formspreeで作成したURL）→ README参照
+forms:
+  reserve: "https://formspree.io/f/xxxxxxxx"
+  order: "https://formspree.io/f/yyyyyyyy"
+
+# 検索エンジン向け
+logo: /assets/images/sankyu-emblem.jpg
+social:
+  name: "第三一休丸"
+  links:
+    - https://www.instagram.com/sankyu0361/
+    - https://www.instagram.com/takumaru_3_kun/
+    - https://lin.ee/xpYy5kM
+
+permalink: /blog/:year/:month/:day/:title/
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+defaults:
+  - scope: { path: "", type: pages }
+    values: { image: /assets/images/hero-boat.jpg }   # SNSで共有されたときの画像
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - SECURITY.md
+  - Gemfile
+  - Gemfile.lock

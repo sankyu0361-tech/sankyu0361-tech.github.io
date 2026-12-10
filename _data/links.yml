@@ -1,0 +1,18 @@
+# 地域団体・宿・お食事処の紹介（スマホの管理画面からも編集できます）
+# url が空欄のものはリンクなしで表示されます
+- category: "地域団体・関係機関"
+  places:
+    - { name: "海南神社", url: "https://kainan.sakura.ne.jp/" }
+    - { name: "三浦商工会議所", url: "https://www.miura-cci.com" }
+    - { name: "城ヶ島観光協会", url: "https://www.jogashima-kankou.com" }
+    - { name: "三浦市観光協会", url: "https://miura-info.ne.jp/" }
+    - { name: "横須賀市消防局 三浦消防署", url: "" }
+    - { name: "神奈川県警察 三崎警察署", url: "https://www.police.pref.kanagawa.jp/ps/misaki/" }
+    - { name: "第三管区海上保安本部", url: "https://www.kaiho.mlit.go.jp/03kanku/" }
+- category: "宿・素泊まり"
+  places:
+    - { name: "RSD", url: "https://www.rsd-village.com/" }
+    - { name: "長津呂荘", url: "https://www.nagatorosou.com" }
+    - { name: "さんご荘", url: "http://park7.wakwak.com/~sango-so/" }
+    - { name: "港屋", url: "https://minatoya-jgm.sakura.ne.jp/" }
+    - { name: "the View", url: "https://theview-house.com/" }

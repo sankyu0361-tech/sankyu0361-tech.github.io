@@ -1,0 +1,24 @@
+<div class="product-card{% if item.status == '売り切れ' %} is-soldout{% endif %}">
+  <div class="product-img"><img src="{{ item.image | default: '/assets/images/noimage.svg' | relative_url }}" alt="{{ item.name }}" loading="lazy"></div>
+  <div class="product-body">
+    <span class="status status-{% case item.status %}{% when '販売中' %}on{% when '予約受付中' %}pre{% else %}off{% endcase %}">{{ item.status }}</span>
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.description }}</p>
+    <p class="product-price">{{ item.price }}<small> / {{ item.unit }}</small></p>
+    {% if item.fish %}
+    <details class="fish-guide">
+      <summary>入っているお魚とおすすめの食べ方</summary>
+      <ul>
+        {% for f in item.fish %}
+        <li>
+          <p class="fish-name">{{ f.name }}<span>旬：{{ f.season }}</span></p>
+          <p class="fish-how">{{ f.how }}</p>
+          <p>{{ f.text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="fish-note">※内容はその日の水揚げによって変わります。</p>
+    </details>
+    {% endif %}
+  </div>
+</div>

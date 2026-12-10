@@ -1,0 +1,14 @@
+{% comment %} お知らせの一覧（日付・カテゴリ・タイトルの行） {% endcomment %}
+<ul class="news-list">
+  {% for post in news_posts %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      {% if post.category %}<span class="tag">{{ post.category }}</span>{% endif %}
+      <span class="news-title">{{ post.title }}</span>
+    </a>
+  </li>
+  {% else %}
+  <li class="news-empty">お知らせはまだありません。</li>
+  {% endfor %}
+</ul>

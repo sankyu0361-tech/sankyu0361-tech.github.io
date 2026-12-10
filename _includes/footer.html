@@ -1,0 +1,38 @@
+<section class="cta-band">
+  <div class="container cta-inner">
+    <p class="cta-lead">ご予約・ご注文はお気軽に</p>
+    <div class="cta-buttons">
+      <a class="btn btn-accent" href="{{ '/reserve/' | relative_url }}">釣りを予約する</a>
+      <a class="btn btn-white" href="{{ '/shop/#order' | relative_url }}">鮮魚を注文する</a>
+      <a class="btn btn-ghost" href="tel:{{ site.tel | remove: '-' }}">電話 {{ site.tel }}</a>
+      {% if site.line_url != "" %}<a class="btn btn-ghost" href="{{ site.line_url }}" rel="noopener noreferrer" target="_blank">LINEで相談</a>{% endif %}
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <img class="footer-emblem" src="{{ '/assets/images/sankyu-emblem.jpg' | relative_url }}" alt="SANKYU（第三一休丸）ロゴ" width="120" height="120" loading="lazy">
+      <p class="footer-brand">{{ site.title }}<span>（{{ site.title_kana }}）</span></p>
+      <p>{{ site.captain }}<br>{{ site.port }}<br>{{ site.hours }}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="{{ '/about/' | relative_url }}">サンキュウについて</a></li>
+      <li><a href="{{ '/news/' | relative_url }}">お知らせ</a></li>
+      <li><a href="{{ '/blog/' | relative_url }}">釣果</a></li>
+      <li><a href="{{ '/#calendar' | relative_url }}">出船予定・空き状況</a></li>
+      <li><a href="{{ '/plans/' | relative_url }}">釣りプラン・料金</a></li>
+      <li><a href="{{ '/experience/' | relative_url }}">刺し網漁業体験</a></li>
+      <li><a href="{{ '/shop/' | relative_url }}">鮮魚販売</a></li>
+      <li><a href="{{ '/reserve/' | relative_url }}">ご予約</a></li>
+      <li><a href="{{ '/parking/' | relative_url }}">駐車場のご案内</a></li>
+      <li><a href="{{ '/recruit/' | relative_url }}">採用情報</a></li>
+      <li><a href="{{ '/links/' | relative_url }}">地域団体・宿・お食事処のご紹介</a></li>
+      <li><a href="{{ '/tokushoho/' | relative_url }}">特定商取引法に基づく表記</a></li>
+      <li><a href="{{ '/privacy/' | relative_url }}">個人情報の取り扱い</a></li>
+      {% if site.instagram_url != "" %}<li><a href="{{ site.instagram_url }}" rel="noopener noreferrer" target="_blank">Instagram（釣り船）</a></li>{% endif %}
+      {% if site.instagram_fishing_url != "" %}<li><a href="{{ site.instagram_fishing_url }}" rel="noopener noreferrer" target="_blank">Instagram（漁）</a></li>{% endif %}
+    </ul>
+  </div>
+  <p class="copyright">&copy; {{ site.time | date: "%Y" }} {{ site.title }}</p>
+</footer>

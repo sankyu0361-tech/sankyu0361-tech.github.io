@@ -1,0 +1,20 @@
+---
+layout: default
+title: 釣果
+description: 第三一休丸の毎日の釣果をお届けします。
+---
+<section class="page-head">
+  <div class="container">
+    <p class="section-en">BLOG</p>
+    <h1>釣果</h1>
+    <p>船長がスマホから更新しています。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    {% assign catch_posts = site.posts | where: "category", "釣果" %}
+    <div class="post-grid">
+      {% for post in catch_posts %}{% include post-card.html %}{% else %}<p class="empty-note">釣果は準備中です。もうしばらくお待ちください。</p>{% endfor %}
+    </div>
+  </div>
+</section>

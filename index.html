@@ -1,0 +1,119 @@
+---
+layout: default
+---
+<section class="hero hero-slider" aria-roledescription="carousel" aria-label="城ヶ島と第三一休丸の写真">
+  <h1 class="sr">第三一休丸｜城ヶ島（神奈川県三浦市）の釣り船・漁業体験・朝獲れ鮮魚の直売</h1>
+  <div class="hero-track">
+    <div class="hero-slide" aria-roledescription="slide" aria-label="1 / 6"><picture><source media="(max-width: 599px)" srcset="{{ '/assets/images/hero-sunset-sp.jpg' | relative_url }}"><img src="{{ '/assets/images/hero-sunset.jpg' | relative_url }}" alt="城ヶ島大橋の向こうに沈む夕日" class="hs-1"></picture></div>
+    <div class="hero-slide" aria-roledescription="slide" aria-label="2 / 6"><img src="{{ '/assets/images/hero-2.jpg' | relative_url }}" alt="上空から見た城ヶ島の海岸と相模湾" loading="lazy" class="hs-2"></div>
+    <div class="hero-slide" aria-roledescription="slide" aria-label="3 / 6"><img src="{{ '/assets/images/hero-3.jpg' | relative_url }}" alt="上空から見た城ヶ島と三崎港、遠くに富士山" loading="lazy" class="hs-3"></div>
+    <div class="hero-slide" aria-roledescription="slide" aria-label="4 / 6"><img src="{{ '/assets/images/hero-4.jpg' | relative_url }}" alt="上空から見た城ヶ島大橋と三崎の港" loading="lazy" class="hs-4"></div>
+    <div class="hero-slide" aria-roledescription="slide" aria-label="5 / 6"><img src="{{ '/assets/images/hero-5.jpg' | relative_url }}" alt="夕暮れの三崎港と富士山のシルエット" loading="lazy" class="hs-5"></div>
+    <div class="hero-slide" aria-roledescription="slide" aria-label="6 / 6"><img src="{{ '/assets/images/hero-6.jpg' | relative_url }}" alt="岸壁に停泊する第三一休丸" loading="lazy" class="hs-6"></div>
+  </div>
+  <div class="hero-dots" role="tablist" aria-label="写真を選ぶ"></div>
+</section>
+
+<section class="section" id="news">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="section-en">NEWS</p>
+      <h2>お知らせ</h2>
+    </div>
+    
+    
+{% assign news_posts = site.posts | where_exp: "p", "p.category != '釣果'" | slice: 0, 3 %}
+    {% include news-list.html %}
+    <p class="center"><a class="btn btn-outline" href="{{ '/news/' | relative_url }}">お知らせ一覧</a></p>
+  </div>
+</section>
+
+<section class="section section-soft" id="catch">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-en">REPORT</p>
+      <h2>最新の釣果</h2>
+    </div>
+    
+    {% assign catch_posts = site.posts | where: "category", "釣果" %}
+    <div class="post-grid">
+      {% for post in catch_posts limit:3 %}{% include post-card.html %}{% else %}<p class="empty-note">釣果は準備中です。もうしばらくお待ちください。</p>{% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-outline" href="{{ '/blog/' | relative_url }}">釣果をすべて見る</a></p>
+  </div>
+</section>
+
+<section class="section" id="calendar">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-en">SCHEDULE</p>
+      <h2>出船予定・空き状況</h2>
+      <p class="section-lead">空き状況を確認して、そのままご予約いただけます。</p>
+    </div>
+    
+{% include calendar.html %}
+    <p class="center fishbank-alt">お電話・フォームでのご予約も承っています。<a href="{{ '/reserve/' | relative_url }}">予約フォームはこちら</a></p>
+  </div>
+</section>
+
+<section class="section section-soft" id="shop">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-en">FRESH FISH</p>
+      <h2>朝獲れ鮮魚の販売</h2>
+      <p class="section-lead">船長がその日に獲った魚を、そのままお届けします。</p>
+    </div>
+    <div class="product-grid">
+      {% for item in site.data.products limit:3 %}{% include product-card.html %}{% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-outline" href="{{ '/shop/' | relative_url }}">商品一覧・ご注文はこちら</a></p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="section-en">FAQ</p>
+      <h2>よくあるご質問</h2>
+    </div>
+    <div class="faq">
+      {% for item in site.data.faq %}
+      <details><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="access">
+  <div class="container access">
+    <div>
+      <div class="section-head left">
+        <p class="section-en">ACCESS</p>
+        <h2>アクセス</h2>
+      </div>
+      <dl class="info-list">
+        <div><dt>乗船場所</dt><dd>城ヶ島（神奈川県三浦市）</dd></div>
+        <div><dt>住所</dt><dd>〒238-0237 神奈川県三浦市三崎町城ヶ島658-142（フィッシュ・スタンド、三崎恵水産加工場前）</dd></div>
+        <div><dt>電話</dt><dd><a href="tel:09014251308">090-1425-1308</a></dd></div>
+        <div><dt>受付</dt><dd>電話受付 10:00〜20:00（出船中は折り返します）</dd></div>
+        <div><dt>駐車場</dt><dd>待合所前の指定エリアに駐車できます（<a href="{{ '/parking/' | relative_url }}">駐車場のご案内</a>）</dd></div>
+      </dl>
+    </div>
+    <div class="map">
+      
+      {% if site.map_embed != "" %}<iframe src="{{ site.map_embed }}" title="乗船場所の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>{% endif %}
+      
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sns">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-en">FOLLOW</p>
+      <h2>公式LINE・Instagram</h2>
+      <p class="section-lead">最新の出船情報や釣果、朝獲れの魚をお届けしています。</p>
+    </div>
+    {% include sns.html %}
+  </div>
+</section>

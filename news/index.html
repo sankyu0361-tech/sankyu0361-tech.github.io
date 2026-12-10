@@ -1,0 +1,20 @@
+---
+layout: default
+title: お知らせ
+description: 第三一休丸からのお知らせ。出船情報、営業日、鮮魚の入荷情報など。
+---
+<section class="page-head">
+  <div class="container">
+    <p class="section-en">NEWS</p>
+    <h1>お知らせ</h1>
+    <p>出船情報・営業日・鮮魚の入荷情報など。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow">
+    
+    
+{% assign news_posts = site.posts | where_exp: "p", "p.category != '釣果'" %}
+    {% include news-list.html %}
+  </div>
+</section>
